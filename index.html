@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productivity Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dynamic Background Wrapper -->
+  <div id="bg-container"></div>
+
+  <div class="app-container">
+
+    <!-- Top Navigation / Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Productivity Hub</h1>
+      </div>
+      <div class="widgets-inline">
+        <div id="date-time-widget" class="widget-box">
+          <span id="clock-time">00:00:00</span>
+          <span id="clock-date">Loading date...</span>
+        </div>
+        <div id="weather-widget" class="widget-box">
+          <span id="weather-temp">--°C</span>
+          <span id="weather-desc">Loading weather...</span>
+        </div>
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light/Dark Theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD VIEW -->
+    <main id="dashboard-view" class="view active">
+      <div class="card-grid">
+        <div class="card" data-feature="todo">
+          <div class="card-icon">📋</div>
+          <h3>Todo List</h3>
+          <p>Organize and track daily tasks</p>
+        </div>
+        <div class="card" data-feature="planner">
+          <div class="card-icon">📅</div>
+          <h3>Daily Planner</h3>
+          <p>Block time slots for your day</p>
+        </div>
+        <div class="card" data-feature="goals">
+          <div class="card-icon">🎯</div>
+          <h3>Daily Goals</h3>
+          <p>Track focus targets and progress</p>
+        </div>
+        <div class="card" data-feature="pomodoro">
+          <div class="card-icon">⏱️</div>
+          <h3>Pomodoro Timer</h3>
+          <p>Stay focused with timed work blocks</p>
+        </div>
+        <div class="card" data-feature="quote">
+          <div class="card-icon">💡</div>
+          <h3>Motivation Quote</h3>
+          <p>Get live inspirational quotes</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FEATURE: TODO LIST -->
+    <section id="feature-todo" class="view feature-view">
+      <button class="back-btn">&larr; Back to Dashboard</button>
+      <h2>Todo List</h2>
+      <div class="input-group">
+        <input type="text" id="todo-input" placeholder="Enter a new task..." />
+        <button id="todo-add-btn">Add Task</button>
+      </div>
+      <ul id="todo-list" class="item-list"></ul>
+    </section>
+
+    <!-- FEATURE: DAILY PLANNER -->
+    <section id="feature-planner" class="view feature-view">
+      <button class="back-btn">&larr; Back to Dashboard</button>
+      <h2>Daily Planner</h2>
+      <div id="planner-slots" class="planner-container"></div>
+    </section>
+
+    <!-- FEATURE: DAILY GOALS -->
+    <section id="feature-goals" class="view feature-view">
+      <button class="back-btn">&larr; Back to Dashboard</button>
+      <h2>Daily Goals</h2>
+      <div class="progress-bar-container">
+        <span id="goals-progress-text">0 of 0 completed</span>
+        <div class="progress-track"><div id="goals-progress-fill"></div></div>
+      </div>
+      <div class="input-group">
+        <input type="text" id="goal-input" placeholder="Set a goal for today..." />
+        <button id="goal-add-btn">Add Goal</button>
+      </div>
+      <ul id="goals-list" class="item-list"></ul>
+    </section>
+
+    <!-- FEATURE: POMODORO TIMER -->
+    <section id="feature-pomodoro" class="view feature-view">
+      <button class="back-btn">&larr; Back to Dashboard</button>
+      <h2>Pomodoro Timer</h2>
+      <div class="timer-box">
+        <div id="session-type">Work Session</div>
+        <div id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start-btn">Start</button>
+          <button id="timer-pause-btn">Pause</button>
+          <button id="timer-reset-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE: MOTIVATION QUOTE -->
+    <section id="feature-quote" class="view feature-view">
+      <button class="back-btn">&larr; Back to Dashboard</button>
+      <h2>Motivation Quote</h2>
+      <div class="quote-card">
+        <blockquote id="quote-text">Click below to fetch a quote...</blockquote>
+        <p id="quote-author"></p>
+        <button id="new-quote-btn">New Quote</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
